@@ -27,13 +27,15 @@ type backendValue struct {
 	IP  uint32
 	ID  uint32
 	MAC [6]byte
+	Padding [2]byte; // padding to match the C struct size(16 bytes)
 }
 
 type serviceValue struct {
-	VIP      uint32
-	Port     uint16
-	Protocol uint8
-	LBMAC    [6]byte
+	VIP      uint32 // 4 bytes
+	Port     uint16 // 2
+	Protocol uint8 // 1
+	LBMAC    [6]byte // 6
+	Padding [3]byte // adding 3 byte padding to make it 16 bytes 
 }
 
 func LoadObject(path string) (*ebpf.Collection, error) {
