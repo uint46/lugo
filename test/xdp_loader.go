@@ -40,6 +40,15 @@ func main() {
 		log.Fatal(err)
 	}
 
+	xdpLink, err := xdp.Attach("veth-lb", collec) 
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer xdpLink.Close()
+
+
+
+	log.Println("XDP program attached successfully")
 	log.Println("BPF object loaded")
 	log.Println("BPF maps populated successfully :)")
 	log.Println("Press Ctrl+C to exit....")
