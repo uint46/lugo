@@ -38,3 +38,6 @@ bpf/vmlinux.h
 
 # Lugo binary
 lugoo
+
+#build dir
+build/
