@@ -141,7 +141,7 @@ func ConfigureMaps(collec *ebpf.Collection, service Service, backends []Backend)
 
 	// reset the rr counter
 
-	counter := uint32(0);
+	counter := uint32(0)
 
 	if err := counterMap.Put(&zero, &counter); err != nil {
 		return fmt.Errorf("initialize rr_counter: %w", err)

@@ -40,7 +40,7 @@ func main() {
 		log.Fatal(err)
 	}
 
-	xdpLink, err := xdp.Attach("veth-lb", collec) 
+	xdpLink, err := xdp.Attach("eth0", collec) 
 	if err != nil {
 		log.Fatal(err)
 	}

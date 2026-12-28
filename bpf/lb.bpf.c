@@ -116,12 +116,11 @@ int xdp_load_balancer(struct xdp_md *ctx) {
   if ((void *)(iph + 1) > data_end)
     return XDP_PASS;
 
-  // validate header len 
-  if(iph->version != 4 || iph->ihl < 5) 
-      return XDP_PASS;
-  if((void *)iph + iph->ihl * 4 > data_end) 
-      return XDP_PASS;
-  
+  // validate header len
+  if (iph->version != 4 || iph->ihl < 5)
+    return XDP_PASS;
+  if ((void *)iph + iph->ihl * 4 > data_end)
+    return XDP_PASS;
 
   // Only handle TCP for now
   if (iph->protocol != IPPROTO_TCP)
@@ -145,10 +144,10 @@ int xdp_load_balancer(struct xdp_md *ctx) {
   if ((void *)(tcp + 1) > data_end)
     return XDP_PASS;
   // check TCP data offset(TCP header)
-  if(tcp->doff < 5) 
-      return XDP_PASS;
-  if((void *)tcp + tcp->doff * 4 > data_end)
-      return XDP_PASS;
+  if (tcp->doff < 5)
+    return XDP_PASS;
+  if ((void *)tcp + tcp->doff * 4 > data_end)
+    return XDP_PASS;
 
   // Match service port
   if (tcp->dest != service->port)
@@ -194,9 +193,8 @@ int xdp_load_balancer(struct xdp_md *ctx) {
     return XDP_PASS;
 
   //
-  // implement DSR(direct server return) or DRM(direct routing mode) forwarding (
-  // preserve the dest IP (VIP)
-  // change the dest MAC to backend MAC)
+  // implement DSR(direct server return) or DRM(direct routing mode) forwarding
+  // ( preserve the dest IP (VIP) change the dest MAC to backend MAC)
 
   __builtin_memcpy(eth->h_dest, backend->mac, ETH_ALEN);
   __builtin_memcpy(eth->h_source, service->lb_mac, ETH_ALEN);
@@ -208,6 +206,7 @@ int xdp_load_balancer(struct xdp_md *ctx) {
   bpf_printk("New Source MAC: %x:%x:%x:%x:%x:%x\n", eth->h_source[0],
              eth->h_source[1], eth->h_source[2], eth->h_source[3],
              eth->h_source[4], eth->h_source[5]);
+
   // Return XDP_TX to transmit the modified packet back to the network
   return XDP_TX;
 }
