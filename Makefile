@@ -30,6 +30,7 @@ help:
 	@echo "Lugo? More like Lego!!"
 	@echo "======================"
 	@echo ""
+	@echo "figure it out lmao"
 
 .PHONY: all build clean help
 
