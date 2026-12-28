@@ -5,29 +5,19 @@ import (
 	"fmt"
 	"net"
 
+	"lugo/internal/bckend"
 	"github.com/cilium/ebpf"
 )
 
+
 const maxBackends = 64
 
-type Backend struct {
-	ID  uint32
-	IP  net.IP
-	MAC net.HardwareAddr
-}
 
 type Service struct {
 	VIP      net.IP
 	Port     uint16
 	Protocol uint8
 	LBMAC    net.HardwareAddr
-}
-
-type backendValue struct {
-	IP  uint32
-	ID  uint32
-	MAC [6]byte
-	Padding [2]byte; // padding to match the C struct size(16 bytes)
 }
 
 type serviceValue struct {
@@ -69,7 +59,7 @@ func portToUint16(port uint16) uint16 {
 
 // Populate the BPF maps
 
-func ConfigureMaps(collec *ebpf.Collection, service Service, backends []Backend) error {
+func ConfigureMaps(collec *ebpf.Collection, service Service, backends []bckend.Backend) error {
 	if len(backends) == 0 || len(backends) > maxBackends {
 		return fmt.Errorf("backend count must be between 1 and %d", maxBackends)
 	}
@@ -120,7 +110,7 @@ func ConfigureMaps(collec *ebpf.Collection, service Service, backends []Backend)
 			return fmt.Errorf("backend %d Mac address must be 6 bytes", i)
 		}
 
-		var value backendValue
+		var value bckend.BackendValue
 		value.IP = ip
 		value.ID = backend.ID
 		copy(value.MAC[:], backend.MAC)
